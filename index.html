@@ -10006,7 +10006,7 @@ void main() {
         // (1ª terça, como todas): está em CANCELLED, que desloca as datas sem mexer em quem apresenta.
         const PC2=new Date(2026,8,15),FTE2='2027-03-02';
         // A partir deste mês (aaaa-mm) a escala é provisória: aviso no topo de cada mês na aba Aulas.
-        const PROVISORIO_DESDE='2027-03',PROVISORIO_MOTIVO='Em março viramos R3 e há férias no mês, então datas e apresentadores de março em diante ainda podem mudar.';
+        const PROVISORIO_DESDE='2027-03',PROVISORIO_AVISO='⚠️ <strong>Escala provisória</strong>';
         const MI2={"João":0,"Fernanda":1,"Marina":2,"Leonardo":3,"Victoria":4,"Thauanna":5,"Arthur":6,"Felipe":7};
         const MR2=new Date(2026,2,8),ME2=new Date(2026,4,8);
         const MELIG2=new Set(['A','B','C','D','G']);
@@ -10154,7 +10154,7 @@ void main() {
             const isPost=months[key].some(e=>!e.skip&&e.pc);const phase=isPost?' <span class="phase-tag">PÓS-CONGRESSO</span>':'';
             ms.innerHTML+='<option value="'+mi+'">'+label+'</option>';
             html+='<div class="ac-schedule-card" data-month="'+mi+'"><div class="ac-month-header">'+label+phase+'</div>';
-            if(key>=PROVISORIO_DESDE)html+='<div class="ac-provisorio" role="note">⚠️ <strong>Escala provisória.</strong> '+PROVISORIO_MOTIVO+'</div>';
+            if(key>=PROVISORIO_DESDE)html+='<div class="ac-provisorio" role="note">'+PROVISORIO_AVISO+'</div>';
             html+='<div class="ac-table-wrap"><table class="ac-table"><thead><tr><th>Data</th><th>Tema da Aula</th><th>Nível</th><th>Aula (R2)</th><th>Caso</th><th>Caso (R2)</th>';
             if(m===3&&y===2026)html+='<th>Artigo</th>';html+='</tr></thead><tbody>';
             months[key].forEach(e=>{if(e.skip){const cols=(m===3&&y===2026)?7:6;html+='<tr class="ac-row-skip"><td class="date-col">'+fM2(e.date)+'</td><td colspan="'+(cols-1)+'">❌ Sem reunião — '+e.reason+'</td></tr>';return}
@@ -10349,12 +10349,12 @@ void main() {
         window.acBuildSchedule = acBuildSchedule;
         window.CANCELLED = CANCELLED;
         // --- AVISO DE ESCALA PROVISÓRIA ---
-        // Um só texto (PROVISORIO_MOTIVO) em três lugares: topo da aba Aulas, cartões de mês
+        // Um só texto (PROVISORIO_AVISO) em três lugares: topo da aba Aulas, cartões de mês
         // da aba Aulas (acRenderSchedule) e meses do calendário da Escala a partir de PROVISORIO_DESDE.
         (function avisoProvisorio(){
             const [py,pm]=PROVISORIO_DESDE.split('-').map(Number);
             const topo=document.getElementById('acProvisorioTopo');
-            if(topo){topo.innerHTML='⚠️ <strong>Escala provisória a partir de '+MO2[pm].toLowerCase()+' de '+py+'.</strong> '+PROVISORIO_MOTIVO;topo.hidden=false;}
+            if(topo){topo.innerHTML=PROVISORIO_AVISO+' a partir de '+MO2[pm].toLowerCase()+' de '+py;topo.hidden=false;}
             // só nos meses que ainda têm aula ou caso (até o mês da última reunião)
             const reun=acBuildSchedule().entries.filter(e=>!e.skip),ateMes=reun.length?ds2(reun[reun.length-1].date).slice(0,7):'';
             document.querySelectorAll('#page-escala .month-container').forEach(mc=>{
@@ -10362,7 +10362,7 @@ void main() {
                 if(!d||!h||mes<PROVISORIO_DESDE||mes>ateMes||mc.querySelector('.cal-provisorio'))return;
                 const av=document.createElement('div');
                 av.className='ac-provisorio cal-provisorio';av.setAttribute('role','note');
-                av.innerHTML='⚠️ <strong>Escala provisória.</strong> '+PROVISORIO_MOTIVO;
+                av.innerHTML=PROVISORIO_AVISO;
                 h.insertAdjacentElement('afterend',av);
             });
         })();
