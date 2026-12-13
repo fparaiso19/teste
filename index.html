@@ -1293,6 +1293,17 @@
             font-size: 0.78em;
             margin-left: 8px;
         }
+        .ac-provisorio {
+            padding: 12px 16px;
+            font-size: 1.3em;
+            line-height: 1.35;
+            color: var(--text-primary);
+            background: rgba(232,170,60,0.12);
+            border-bottom: 1px solid rgba(232,170,60,0.35);
+        }
+        .ac-provisorio-topo { border: 1px solid rgba(232,170,60,0.35); border-radius: 8px; margin-bottom: 16px; }
+        /* No calendário o aviso fica parado à esquerda enquanto o mês rola de lado, como o título do mês. */
+        .month-container > .cal-provisorio { position: sticky; left: 0; }
         .ac-table { width: 100%; border-collapse: collapse; min-width: 650px; }
         .ac-table-wrap { overflow-x: auto; }
         .ac-table th, .ac-table td { padding: 10px; border: 1px solid var(--border-color); color: var(--text-primary); font-size: 0.85em; vertical-align: middle; }
@@ -1464,6 +1475,7 @@
             #page-aulas .ac-schedule-card { display: block !important; break-inside: avoid; margin-bottom: 12px; box-shadow: none; border: 1px solid var(--border-color); }
             #page-aulas .ac-summary-card, #page-aulas .ac-legenda, #page-aulas .ac-ferias-card, #page-aulas .ac-timeline-card, #page-aulas .ac-congress, #page-ciclos .ac-summary-card { box-shadow: none; border: 1px solid var(--border-color); break-inside: avoid; }
             #page-aulas .ac-summary-header, #page-aulas .ac-month-header, #page-ciclos .ac-summary-header { background: var(--bg-secondary) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .ac-provisorio { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             #page-aulas .ac-badge, #page-aulas .ac-b-aula, #page-aulas .ac-b-caso, #page-aulas .ac-b-art, #page-aulas .ac-row-aula, #page-aulas .ac-row-skip,
             #page-aulas .ac-table th, #page-aulas .ac-summary-table th, #page-aulas .ac-summary-table tr:nth-child(even),
             #page-aulas .ac-ferias-bar-wrap, #page-aulas .ac-ferias-bar, #page-aulas .ac-phase-pre, #page-aulas .ac-phase-post { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -9038,6 +9050,7 @@ void main() {
             <p id="acPeriodo">R2 Retina · 17/03/2026 a 02/03/2027</p>
         </div>
         <div class="ac-congress">⚠️ <strong>Congresso:</strong> 08–13/09/2026 — sem atividades. A partir de 15/09, R2 assume aulas R=3, ciclo → Fellow→Fellow→R2→R1.<br>📋 <strong>Miniciclo (A,B,C,D,G):</strong> restringe elegibilidade até 08/05/2026 (férias Felipe).</div>
+        <div class="ac-provisorio ac-provisorio-topo" id="acProvisorioTopo" role="note" hidden></div>
         <div class="ac-nav"><button class="nav-btn today-btn" id="acTodayBtn" onclick="acGoToToday()">Hoje</button><button class="nav-btn" onclick="acNavMonth(-1)">← Anterior</button><select class="ac-month-select" id="acMonthSelect" onchange="acGoToMonth(this.value)"></select><button class="nav-btn" onclick="acNavMonth(1)">Próximo →</button><button class="ac-print-btn" onclick="window.print()">🖨️ Exportar PDF</button></div>
         <div class="ac-filters"><h3>Filtrar por Residente:</h3><div class="ac-filter-group"><label class="ac-filter-item active"><input type="checkbox" id="acFilterAll" checked onchange="acToggleAll(this)"> Todos</label><label class="ac-filter-item active"><input type="checkbox" class="acpf" data-name="Felipe" checked onchange="acApplyFilter()"> Felipe</label><label class="ac-filter-item active"><input type="checkbox" class="acpf" data-name="João" checked onchange="acApplyFilter()"> João</label><label class="ac-filter-item active"><input type="checkbox" class="acpf" data-name="Arthur" checked onchange="acApplyFilter()"> Arthur</label><label class="ac-filter-item active"><input type="checkbox" class="acpf" data-name="Leonardo" checked onchange="acApplyFilter()"> Leonardo</label><label class="ac-filter-item active"><input type="checkbox" class="acpf" data-name="Marina" checked onchange="acApplyFilter()"> Marina</label><label class="ac-filter-item active"><input type="checkbox" class="acpf" data-name="Fernanda" checked onchange="acApplyFilter()"> Fernanda</label><label class="ac-filter-item active"><input type="checkbox" class="acpf" data-name="Victoria" checked onchange="acApplyFilter()"> Victoria</label><label class="ac-filter-item active"><input type="checkbox" class="acpf" data-name="Thauanna" checked onchange="acApplyFilter()"> Thauanna</label></div></div>
         <div class="ac-legenda"><h3>Legenda:</h3><div class="ac-legenda-items"><div class="ac-legenda-item"><div class="ac-legenda-color" style="background:#1565c0"></div> Aula R2</div><div class="ac-legenda-item"><div class="ac-legenda-color" style="background:#c62828"></div> Caso R2</div><div class="ac-legenda-item"><div class="ac-legenda-color" style="background:#e65100"></div> Artigo</div><div class="ac-legenda-item"><div class="ac-legenda-color" style="background:#7e57c2"></div> R3</div><div class="ac-legenda-item"><div class="ac-legenda-color" style="background:#43a047"></div> R1</div><div class="ac-legenda-item"><div class="ac-legenda-color" style="background:#78909c"></div> Fellow</div><div class="ac-legenda-item"><div class="ac-legenda-color" style="background:#e0e0e0"></div> Sem reunião</div><div class="ac-legenda-item">⚠️ Apresentador de férias</div><div class="ac-legenda-item"><span class="ac-nivel"><span class="ac-badge ac-badge-r3">R3</span><span class="ac-nivel-seta">→</span><span class="ac-badge ac-badge-r2">R2</span></span>&nbsp;tema de R3 apresentado pelo R2</div><div class="ac-legenda-item"><span class="ac-nivel-mark">*</span>&nbsp;exceção combinada (passe o mouse)</div></div></div>
@@ -9992,6 +10005,8 @@ void main() {
         // FTE2: 1ª terça que a grade original tratava como reunião (02/03/2027). Não teve reunião
         // (1ª terça, como todas): está em CANCELLED, que desloca as datas sem mexer em quem apresenta.
         const PC2=new Date(2026,8,15),FTE2='2027-03-02';
+        // A partir deste mês (aaaa-mm) a escala é provisória: aviso no topo de cada mês na aba Aulas.
+        const PROVISORIO_DESDE='2027-03',PROVISORIO_AVISO='⚠️ <strong>Escala provisória</strong>';
         const MI2={"João":0,"Fernanda":1,"Marina":2,"Leonardo":3,"Victoria":4,"Thauanna":5,"Arthur":6,"Felipe":7};
         const MR2=new Date(2026,2,8),ME2=new Date(2026,4,8);
         const MELIG2=new Set(['A','B','C','D','G']);
@@ -10139,6 +10154,7 @@ void main() {
             const isPost=months[key].some(e=>!e.skip&&e.pc);const phase=isPost?' <span class="phase-tag">PÓS-CONGRESSO</span>':'';
             ms.innerHTML+='<option value="'+mi+'">'+label+'</option>';
             html+='<div class="ac-schedule-card" data-month="'+mi+'"><div class="ac-month-header">'+label+phase+'</div>';
+            if(key>=PROVISORIO_DESDE)html+='<div class="ac-provisorio" role="note">'+PROVISORIO_AVISO+'</div>';
             html+='<div class="ac-table-wrap"><table class="ac-table"><thead><tr><th>Data</th><th>Tema da Aula</th><th>Nível</th><th>Aula (R2)</th><th>Caso</th><th>Caso (R2)</th>';
             if(m===3&&y===2026)html+='<th>Artigo</th>';html+='</tr></thead><tbody>';
             months[key].forEach(e=>{if(e.skip){const cols=(m===3&&y===2026)?7:6;html+='<tr class="ac-row-skip"><td class="date-col">'+fM2(e.date)+'</td><td colspan="'+(cols-1)+'">❌ Sem reunião — '+e.reason+'</td></tr>';return}
@@ -10332,6 +10348,24 @@ void main() {
         // ele extrai o motor direto do arquivo e roda num contexto vm, sem navegador.
         window.acBuildSchedule = acBuildSchedule;
         window.CANCELLED = CANCELLED;
+        // --- AVISO DE ESCALA PROVISÓRIA ---
+        // Um só texto (PROVISORIO_AVISO) em três lugares: topo da aba Aulas, cartões de mês
+        // da aba Aulas (acRenderSchedule) e meses do calendário da Escala a partir de PROVISORIO_DESDE.
+        (function avisoProvisorio(){
+            const [py,pm]=PROVISORIO_DESDE.split('-').map(Number);
+            const topo=document.getElementById('acProvisorioTopo');
+            if(topo){topo.innerHTML=PROVISORIO_AVISO+' a partir de '+MO2[pm].toLowerCase()+' de '+py;topo.hidden=false;}
+            // só nos meses que ainda têm aula ou caso (até o mês da última reunião)
+            const reun=acBuildSchedule().entries.filter(e=>!e.skip),ateMes=reun.length?ds2(reun[reun.length-1].date).slice(0,7):'';
+            document.querySelectorAll('#page-escala .month-container').forEach(mc=>{
+                const d=mc.querySelector('.day[data-date]'),h=mc.querySelector('.month-header'),mes=d?d.dataset.date.slice(0,7):'';
+                if(!d||!h||mes<PROVISORIO_DESDE||mes>ateMes||mc.querySelector('.cal-provisorio'))return;
+                const av=document.createElement('div');
+                av.className='ac-provisorio cal-provisorio';av.setAttribute('role','note');
+                av.innerHTML=PROVISORIO_AVISO;
+                h.insertAdjacentElement('afterend',av);
+            });
+        })();
         // --- INJECT PS (PLANTÃO PRONTO-SOCORRO) BADGES INTO MAIN CALENDAR ---
         (function injectPSBadges() {
             const CYCLES_AH = [
