@@ -9964,7 +9964,7 @@ void main() {
         const HOL2=new Set(["2026-04-21"]);
         // Reuniões que não aconteceram, em ordem cronológica. Fonte única da verdade:
         // acrescentar uma data aqui remaneja a escala e gera a entrada no Changelog.
-        const CANCELLED=["2026-06-30","2026-07-28","2027-01-12"];
+        const CANCELLED=["2026-06-30","2026-07-28","2027-01-12","2027-03-02"];
         // Reuniões que ACONTECERAM mas em que a aula não foi dada. Diferente de CANCELLED:
         // o caso clínico e o artigo rolaram normalmente, então o ciclo de casos segue na
         // grade. Só o tema e o apresentador da aula escorregam para a próxima reunião.
@@ -9989,6 +9989,8 @@ void main() {
             return {tema:e.topicR, r:x?x.r:regra, regra, pos, motivo:x?x.motivo:null};
         }
         const CON2=["2026-09-08","2026-09-13"],REC2=["2026-12-19","2027-01-03"];
+        // FTE2: 1ª terça que a grade original tratava como reunião (02/03/2027). Não teve reunião
+        // (1ª terça, como todas): está em CANCELLED, que desloca as datas sem mexer em quem apresenta.
         const PC2=new Date(2026,8,15),FTE2='2027-03-02';
         const MI2={"João":0,"Fernanda":1,"Marina":2,"Leonardo":3,"Victoria":4,"Thauanna":5,"Arthur":6,"Felipe":7};
         const MR2=new Date(2026,2,8),ME2=new Date(2026,4,8);
@@ -10108,7 +10110,7 @@ void main() {
             // percorre todas as terças do calendário, incluindo eventuais novas após o `end` original
             const allTue2=allTue.slice();
             if(lastTue){let d=new Date(allTue2[allTue2.length-1]);while(d<lastTue){d.setDate(d.getDate()+7);allTue2.push(new Date(d));}}
-            allTue2.forEach(d=>{const k=ds2(d);if(ms.has(k))full.push(raw.find(e=>ds2(e.date)===k));else{let r=[];if(SHIFT_FROM.indexOf(k)>=0)r.push('Reunião remanejada');if(isFT2(d)&&ds2(d)!==FTE2)r.push('1ª semana');if(HOL2.has(k))r.push('Feriado');if(inR2(d))r.push('Recesso');if(inC2(d))r.push('Congresso');if(!r.length)return;full.push({date:new Date(d),skip:true,reason:r.join('; ')})}});
+            allTue2.forEach(d=>{const k=ds2(d);if(ms.has(k))full.push(raw.find(e=>ds2(e.date)===k));else{let r=[];if(SHIFT_FROM.indexOf(k)>=0)r.push('Reunião remanejada');if(isFT2(d)&&(ds2(d)!==FTE2||SHIFT_FROM.indexOf(k)>=0))r.push('1ª semana');if(HOL2.has(k))r.push('Feriado');if(inR2(d))r.push('Recesso');if(inC2(d))r.push('Congresso');if(!r.length)return;full.push({date:new Date(d),skip:true,reason:r.join('; ')})}});
             full.sort((a,b)=>a.date-b.date);
             return{entries:full,aC,cC,arC}
         }
