@@ -68,7 +68,7 @@ const BASELINE = [
   ["Laserterapia. Tipos e indicações","Marina",3],
   ["Como realizar clinical trials","João",3]];
 
-const EXPECTED_LAST_AULA = '2027-03-23';
+const EXPECTED_LAST_AULA = '2027-03-30';
 
 // Colisões conhecidas e aceitas: o deslocamento pôs o apresentador dentro das próprias
 // férias e optou-se por não reatribuir. Lista exaustiva — colisão nova faz o teste falhar.

@@ -9964,7 +9964,7 @@ void main() {
         const HOL2=new Set(["2026-04-21"]);
         // Reuniões que não aconteceram, em ordem cronológica. Fonte única da verdade:
         // acrescentar uma data aqui remaneja a escala e gera a entrada no Changelog.
-        const CANCELLED=["2026-06-30","2026-07-28"];
+        const CANCELLED=["2026-06-30","2026-07-28","2027-01-12"];
         // Reuniões que ACONTECERAM mas em que a aula não foi dada. Diferente de CANCELLED:
         // o caso clínico e o artigo rolaram normalmente, então o ciclo de casos segue na
         // grade. Só o tema e o apresentador da aula escorregam para a próxima reunião.
@@ -10045,7 +10045,7 @@ void main() {
             // e apenas movemos cada atribuição, da data cancelada em diante, para a PRÓXIMA
             // data de reunião válida. Ninguém é recalculado; só as datas escorregam. Cada data
             // cancelada fica vazia ("Reunião remanejada") e o conteúdo excedente cai em
-            // reuniões extras no fim (09/03 e 16/03/2027).
+            // reuniões extras acrescentadas no fim da escala.
             // Aplicados em ordem cronológica, um de cada vez: depois de cada passagem todas as
             // datas em `raw` continuam sendo terças de reunião válidas, então a passagem
             // seguinte encontra exatamente a mesma invariante.
@@ -10292,7 +10292,7 @@ void main() {
                 const who = m => [m.aula ? '📚 ' + m.aula : '', m.caso ? '🏥 ' + m.caso : ''].filter(Boolean).join(' ');
                 const eCaso = entry.tipo === 'caso';
                 const cab = {
-                    cancelada: '❌ Reunião de ' + fD2(pd2(entry.d)) + ' não aconteceu',
+                    cancelada: '❌ Reunião de ' + fD2(pd2(entry.d)) + (pd2(entry.d) > new Date() ? ' não vai acontecer' : ' não aconteceu'),
                     adiada: '↷ Aula de ' + fD2(pd2(entry.d)) + ' não foi dada',
                     caso: '↷ Caso de ' + fD2(pd2(entry.d)) + ' não foi apresentado'
                 }[entry.tipo];
