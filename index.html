@@ -1257,6 +1257,13 @@
         .ac-summary-table tr:nth-child(even) { background: rgba(255,255,255,0.02); }
         .ac-summary-table .total-row { font-weight: 600; background: var(--bg-tertiary); }
         .ac-summary-table td.name { text-align: left; font-weight: 500; }
+        .ac-summary-table td.ac-extra-zero { color: var(--text-secondary); opacity: 0.6; }
+        .ac-extras-nota { padding: 10px 12px 4px; font-size: 0.85em; color: var(--text-secondary); line-height: 1.5; }
+        @media (max-width: 760px) {
+            /* Resumo com a coluna de outros setores: células mais justas para caber no iPhone. */
+            #acSummaryPanel .ac-summary-table th, #acSummaryPanel .ac-summary-table td { padding: 7px 4px; font-size: 0.8em; }
+            #acSummaryPanel .ac-summary-table td:last-child { font-size: 0.72em !important; }
+        }
         /* --- Changelog --- */
         .cl-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; padding: 10px 16px 14px; border-bottom: 1px solid var(--border-color); }
         .cl-stat { font-size: 0.88em; color: var(--text-secondary); }
@@ -9055,7 +9062,7 @@ void main() {
         <div class="ac-filters"><h3>Filtrar por Residente:</h3><div class="ac-filter-group"><label class="ac-filter-item active"><input type="checkbox" id="acFilterAll" checked onchange="acToggleAll(this)"> Todos</label><label class="ac-filter-item active"><input type="checkbox" class="acpf" data-name="Felipe" checked onchange="acApplyFilter()"> Felipe</label><label class="ac-filter-item active"><input type="checkbox" class="acpf" data-name="João" checked onchange="acApplyFilter()"> João</label><label class="ac-filter-item active"><input type="checkbox" class="acpf" data-name="Arthur" checked onchange="acApplyFilter()"> Arthur</label><label class="ac-filter-item active"><input type="checkbox" class="acpf" data-name="Leonardo" checked onchange="acApplyFilter()"> Leonardo</label><label class="ac-filter-item active"><input type="checkbox" class="acpf" data-name="Marina" checked onchange="acApplyFilter()"> Marina</label><label class="ac-filter-item active"><input type="checkbox" class="acpf" data-name="Fernanda" checked onchange="acApplyFilter()"> Fernanda</label><label class="ac-filter-item active"><input type="checkbox" class="acpf" data-name="Victoria" checked onchange="acApplyFilter()"> Victoria</label><label class="ac-filter-item active"><input type="checkbox" class="acpf" data-name="Thauanna" checked onchange="acApplyFilter()"> Thauanna</label></div></div>
         <div class="ac-legenda"><h3>Legenda:</h3><div class="ac-legenda-items"><div class="ac-legenda-item"><div class="ac-legenda-color" style="background:#1565c0"></div> Aula R2</div><div class="ac-legenda-item"><div class="ac-legenda-color" style="background:#c62828"></div> Caso R2</div><div class="ac-legenda-item"><div class="ac-legenda-color" style="background:#e65100"></div> Artigo</div><div class="ac-legenda-item"><div class="ac-legenda-color" style="background:#7e57c2"></div> R3</div><div class="ac-legenda-item"><div class="ac-legenda-color" style="background:#43a047"></div> R1</div><div class="ac-legenda-item"><div class="ac-legenda-color" style="background:#78909c"></div> Fellow</div><div class="ac-legenda-item"><div class="ac-legenda-color" style="background:#e0e0e0"></div> Sem reunião</div><div class="ac-legenda-item">⚠️ Apresentador de férias</div><div class="ac-legenda-item"><span class="ac-nivel"><span class="ac-badge ac-badge-r3">R3</span><span class="ac-nivel-seta">→</span><span class="ac-badge ac-badge-r2">R2</span></span>&nbsp;tema de R3 apresentado pelo R2</div><div class="ac-legenda-item"><span class="ac-nivel-mark">*</span>&nbsp;exceção combinada (passe o mouse)</div></div></div>
         <div id="acScheduleContainer"></div>
-        <div class="ac-summary-card collapsible-panel ac-card-collapsible collapsed" id="acSummaryPanel"><div class="ac-summary-header"><span>📊 Resumo da Distribuição (inclui pré-17/03)</span><button type="button" class="collapse-toggle" aria-expanded="false" onclick="toggleCollapsiblePanel('acSummaryPanel')"><span class="collapse-toggle-icon" aria-hidden="true">+</span><span class="collapse-toggle-text">Expandir</span></button></div><div class="collapsible-panel-content" style="overflow-x:auto"><table class="ac-summary-table"><thead><tr><th>Residente</th><th>📚 Aulas</th><th>🏥 Casos</th><th>📄 Artigos</th><th>Total</th><th>Férias</th></tr></thead><tbody id="acSummaryBody"></tbody></table></div></div>
+        <div class="ac-summary-card collapsible-panel ac-card-collapsible collapsed" id="acSummaryPanel"><div class="ac-summary-header"><span>📊 Resumo da Distribuição (inclui pré-17/03)</span><button type="button" class="collapse-toggle" aria-expanded="false" onclick="toggleCollapsiblePanel('acSummaryPanel')"><span class="collapse-toggle-icon" aria-hidden="true">+</span><span class="collapse-toggle-text">Expandir</span></button></div><div class="collapsible-panel-content" style="overflow-x:auto"><table class="ac-summary-table"><thead><tr id="acSummaryHeadRow"><th>Residente</th><th>📚 Aulas</th><th>🏥 Casos</th><th>📄 Artigos</th><th class="ac-total-th">Total</th><th>Férias</th></tr></thead><tbody id="acSummaryBody"></tbody></table><div id="acExtrasNota" class="ac-extras-nota"></div></div></div>
         <div class="ac-timeline-card collapsible-panel ac-card-collapsible collapsed" id="acTimelinePanel"><div class="ac-summary-header"><span>📅 Cronograma de Apresentações R2</span><button type="button" class="collapse-toggle" aria-expanded="false" onclick="toggleCollapsiblePanel('acTimelinePanel')"><span class="collapse-toggle-icon" aria-hidden="true">+</span><span class="collapse-toggle-text">Expandir</span></button></div><div class="collapsible-panel-content"><div id="acTimelineContainer"></div></div></div>
     </div><!-- end page-aulas -->
     <div id="page-ciclos" class="page-content">
@@ -10001,6 +10008,14 @@ void main() {
             const pos=isPC2(e.date), regra=pos?e.topicR-1:e.topicR, x=NIVEL_EXCECOES[e.topic];
             return {tema:e.topicR, r:x?x.r:regra, regra, pos, motivo:x?x.motivo:null};
         }
+        // Apresentações dos R2 fora da reunião da retina (em outros setores). Uma entrada por
+        // apresentação; cada setor vira uma coluna no Resumo da Distribuição e entra no Total.
+        // `data` (aaaa-mm-dd) é opcional: null = ainda não registrada.
+        const APRES_EXTRAS=[
+            {setor:"Córnea",tipo:"Caso",quem:"Felipe",data:null},
+            {setor:"Córnea",tipo:"Caso",quem:"Thauanna",data:null},
+            {setor:"Córnea",tipo:"Caso",quem:"João",data:null}
+        ];
         const CON2=["2026-09-08","2026-09-13"],REC2=["2026-12-19","2027-01-03"];
         // FTE2: 1ª terça que a grade original tratava como reunião (02/03/2027). Não teve reunião
         // (1ª terça, como todas): está em CANCELLED, que desloca as datas sem mexer em quem apresenta.
@@ -10175,10 +10190,21 @@ void main() {
             const pe=document.getElementById('acPeriodo'),mt=entries.filter(e=>!e.skip);
             if(pe&&mt.length)pe.textContent='R2 Retina · '+fD2(mt[0].date)+' a '+fD2(mt[mt.length-1].date);
             const sb=document.getElementById('acSummaryBody');let sh='',ta=0,tc=0,tar=0;
-            RES2.forEach(r=>{const a=aC[r],cc=cC[r],ar=arC[r];ta+=a;tc+=cc;tar+=ar;const v=VAC2[r]?fD2(pd2(VAC2[r][0]))+' – '+fD2(pd2(VAC2[r][1])):'';
-            sh+='<tr><td class="name">'+r+'</td><td>'+a+'</td><td>'+cc+'</td><td>'+ar+'</td><td><strong>'+(a+cc+ar)+'</strong></td><td style="font-size:0.8em">'+v+'</td></tr>'});
-            sh+='<tr class="total-row"><td class="name">Total</td><td>'+ta+'</td><td>'+tc+'</td><td>'+tar+'</td><td><strong>'+(ta+tc+tar)+'</strong></td><td></td></tr>';
+            // Colunas extras: uma por setor de APRES_EXTRAS (ex.: 👁️ Córnea), antes do Total.
+            const exS=[...new Set(APRES_EXTRAS.map(x=>x.setor))],exT=exS.map(()=>0);
+            const exDe=(r,s)=>APRES_EXTRAS.filter(x=>x.quem===r&&x.setor===s);
+            const exTit=(s,l)=>l.map(x=>x.tipo+' ('+s+')'+(x.data?' em '+fD2(pd2(x.data)):'')).join('; ');
+            const sh0=document.getElementById('acSummaryHeadRow');
+            if(sh0){sh0.querySelectorAll('th.ac-extra-th').forEach(t=>t.remove());const tt=sh0.querySelector('th.ac-total-th');exS.forEach(s=>{const t=document.createElement('th');t.className='ac-extra-th';t.title='Apresentações em outro setor (fora da reunião da retina)';t.textContent='👁️ '+s;sh0.insertBefore(t,tt)})}
+            RES2.forEach(r=>{const a=aC[r],cc=cC[r],ar=arC[r];let ex=0,exH='';ta+=a;tc+=cc;tar+=ar;const v=VAC2[r]?fD2(pd2(VAC2[r][0]))+' – '+fD2(pd2(VAC2[r][1])):'';
+            exS.forEach((s,i)=>{const l=exDe(r,s);ex+=l.length;exT[i]+=l.length;exH+=l.length?'<td title="'+exTit(s,l)+'">'+l.length+'</td>':'<td class="ac-extra-zero" title="Ainda não apresentou ('+s+')">0</td>'});
+            sh+='<tr><td class="name">'+r+'</td><td>'+a+'</td><td>'+cc+'</td><td>'+ar+'</td>'+exH+'<td><strong>'+(a+cc+ar+ex)+'</strong></td><td style="font-size:0.8em">'+v+'</td></tr>'});
+            const exTot=exT.reduce((x,y)=>x+y,0);
+            sh+='<tr class="total-row"><td class="name">Total</td><td>'+ta+'</td><td>'+tc+'</td><td>'+tar+'</td>'+exT.map(n=>'<td>'+n+'</td>').join('')+'<td><strong>'+(ta+tc+tar+exTot)+'</strong></td><td></td></tr>';
             sb.innerHTML=sh;
+            const exN=document.getElementById('acExtrasNota');
+            if(exN)exN.innerHTML=exS.map(s=>{const tipos=[...new Set(APRES_EXTRAS.filter(x=>x.setor===s).map(x=>x.tipo.toLowerCase()))].join('/');const fez=new Set(APRES_EXTRAS.filter(x=>x.setor===s).map(x=>x.quem)),falta=RES2.filter(r=>!fez.has(r));
+            return '👁️ <strong>'+s+'</strong> ('+tipos+'): '+(falta.length?'ainda não apresentaram: '+falta.join(', '):'todos já apresentaram')}).join('<br>');
             const fd=document.getElementById('acFeriasContainer');const ys=new Date(2026,0,1),ye=new Date(2027,2,7),td2x=(ye-ys)/864e5;let fh='';
             RES2.forEach(r=>{if(!VAC2[r])return;const vs=pd2(VAC2[r][0]),ve=pd2(VAC2[r][1]);const l=((vs-ys)/864e5)/td2x*100,w=((ve-vs)/864e5)/td2x*100;fh+='<div class="ac-ferias-row"><span class="ac-ferias-name">'+r+'</span><div class="ac-ferias-bar-wrap"><div class="ac-ferias-bar" style="left:'+l+'%;width:'+w+'%"></div></div><span class="ac-ferias-label">'+fM2(vs)+' – '+fM2(ve)+'</span></div>'});
             fd.innerHTML=fh;
