@@ -10193,11 +10193,11 @@ void main() {
             // Colunas extras: uma por setor de APRES_EXTRAS (ex.: 👁️ Córnea), antes do Total.
             const exS=[...new Set(APRES_EXTRAS.map(x=>x.setor))],exT=exS.map(()=>0);
             const exDe=(r,s)=>APRES_EXTRAS.filter(x=>x.quem===r&&x.setor===s);
-            const exTit=(s,l)=>l.map(x=>x.tipo+' na '+s.toLowerCase()+(x.data?' em '+fD2(pd2(x.data)):'')).join('; ');
+            const exTit=(s,l)=>l.map(x=>x.tipo+' ('+s+')'+(x.data?' em '+fD2(pd2(x.data)):'')).join('; ');
             const sh0=document.getElementById('acSummaryHeadRow');
             if(sh0){sh0.querySelectorAll('th.ac-extra-th').forEach(t=>t.remove());const tt=sh0.querySelector('th.ac-total-th');exS.forEach(s=>{const t=document.createElement('th');t.className='ac-extra-th';t.title='Apresentações em outro setor (fora da reunião da retina)';t.textContent='👁️ '+s;sh0.insertBefore(t,tt)})}
             RES2.forEach(r=>{const a=aC[r],cc=cC[r],ar=arC[r];let ex=0,exH='';ta+=a;tc+=cc;tar+=ar;const v=VAC2[r]?fD2(pd2(VAC2[r][0]))+' – '+fD2(pd2(VAC2[r][1])):'';
-            exS.forEach((s,i)=>{const l=exDe(r,s);ex+=l.length;exT[i]+=l.length;exH+=l.length?'<td title="'+exTit(s,l)+'">'+l.length+'</td>':'<td class="ac-extra-zero" title="Ainda não apresentou na '+s.toLowerCase()+'">0</td>'});
+            exS.forEach((s,i)=>{const l=exDe(r,s);ex+=l.length;exT[i]+=l.length;exH+=l.length?'<td title="'+exTit(s,l)+'">'+l.length+'</td>':'<td class="ac-extra-zero" title="Ainda não apresentou ('+s+')">0</td>'});
             sh+='<tr><td class="name">'+r+'</td><td>'+a+'</td><td>'+cc+'</td><td>'+ar+'</td>'+exH+'<td><strong>'+(a+cc+ar+ex)+'</strong></td><td style="font-size:0.8em">'+v+'</td></tr>'});
             const exTot=exT.reduce((x,y)=>x+y,0);
             sh+='<tr class="total-row"><td class="name">Total</td><td>'+ta+'</td><td>'+tc+'</td><td>'+tar+'</td>'+exT.map(n=>'<td>'+n+'</td>').join('')+'<td><strong>'+(ta+tc+tar+exTot)+'</strong></td><td></td></tr>';
