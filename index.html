@@ -9984,7 +9984,7 @@ void main() {
         const HOL2=new Set(["2026-04-21"]);
         // Reuniões que não aconteceram, em ordem cronológica. Fonte única da verdade:
         // acrescentar uma data aqui remaneja a escala e gera a entrada no Changelog.
-        const CANCELLED=["2026-06-30","2026-07-28","2027-01-12","2027-03-02"];
+        const CANCELLED=["2026-06-30","2026-07-28","2027-01-12","2027-02-09","2027-03-02"];
         // Reuniões que ACONTECERAM mas em que a aula não foi dada. Diferente de CANCELLED:
         // o caso clínico e o artigo rolaram normalmente, então o ciclo de casos segue na
         // grade. Só o tema e o apresentador da aula escorregam para a próxima reunião.
@@ -10035,6 +10035,8 @@ void main() {
         function inR2(d){return d>=pd2(REC2[0])&&d<=pd2(REC2[1])}
         function inC2(d){return d>=pd2(CON2[0])&&d<=pd2(CON2[1])}
         function isPC2(d){return d>=PC2}
+        // Carnaval vem do calendário (classe .carnaval no dia), não de uma lista à parte.
+        function isCarn2(k){return typeof document!=='undefined'&&!!document.querySelector('.day.carnaval[data-date="'+k+'"]')}
         function isM2(d){if(d.getDay()!==2)return false;if(ds2(d)===FTE2)return true;return!isFT2(d)&&!HOL2.has(ds2(d))&&!inR2(d)&&!inC2(d)}
         function onV2(r,d){if(!VAC2[r])return false;return d>=pd2(VAC2[r][0])&&d<=pd2(VAC2[r][1])}
         function mPos2(r,d){const s=new Date(d);s.setDate(d.getDate()-d.getDay());const w=Math.round((s-MR2)/(7*864e5));return"ABCDEFGH"[(MI2[r]+w)%8]}
@@ -10076,7 +10078,7 @@ void main() {
             // (tema+aula+caso+artigo+apresentador de cada reunião — já computada acima em `raw`)
             // e apenas movemos cada atribuição, da data cancelada em diante, para a PRÓXIMA
             // data de reunião válida. Ninguém é recalculado; só as datas escorregam. Cada data
-            // cancelada fica vazia ("Reunião remanejada") e o conteúdo excedente cai em
+            // cancelada fica vazia ("Reunião remanejada", ou "Carnaval" se o dia é de Carnaval no calendário) e o conteúdo excedente cai em
             // reuniões extras acrescentadas no fim da escala.
             // Aplicados em ordem cronológica, um de cada vez: depois de cada passagem todas as
             // datas em `raw` continuam sendo terças de reunião válidas, então a passagem
@@ -10140,7 +10142,7 @@ void main() {
             // percorre todas as terças do calendário, incluindo eventuais novas após o `end` original
             const allTue2=allTue.slice();
             if(lastTue){let d=new Date(allTue2[allTue2.length-1]);while(d<lastTue){d.setDate(d.getDate()+7);allTue2.push(new Date(d));}}
-            allTue2.forEach(d=>{const k=ds2(d);if(ms.has(k))full.push(raw.find(e=>ds2(e.date)===k));else{let r=[];if(SHIFT_FROM.indexOf(k)>=0)r.push('Reunião remanejada');if(isFT2(d)&&(ds2(d)!==FTE2||SHIFT_FROM.indexOf(k)>=0))r.push('1ª semana');if(HOL2.has(k))r.push('Feriado');if(inR2(d))r.push('Recesso');if(inC2(d))r.push('Congresso');if(!r.length)return;full.push({date:new Date(d),skip:true,reason:r.join('; ')})}});
+            allTue2.forEach(d=>{const k=ds2(d);if(ms.has(k))full.push(raw.find(e=>ds2(e.date)===k));else{let r=[];if(SHIFT_FROM.indexOf(k)>=0)r.push(isCarn2(k)?'Carnaval':'Reunião remanejada');if(isFT2(d)&&(ds2(d)!==FTE2||SHIFT_FROM.indexOf(k)>=0))r.push('1ª semana');if(HOL2.has(k))r.push('Feriado');if(inR2(d))r.push('Recesso');if(inC2(d))r.push('Congresso');if(!r.length)return;full.push({date:new Date(d),skip:true,reason:r.join('; ')})}});
             full.sort((a,b)=>a.date-b.date);
             return{entries:full,aC,cC,arC}
         }
@@ -10280,7 +10282,7 @@ void main() {
         })();
 
         // --- CHANGELOG: derivado, não escrito à mão ---
-        // acBuildSchedule é puro e recebe a lista de cancelamentos, então a escala anterior a
+        // acBuildSchedule é puro nas datas e pessoas (só o rótulo "Carnaval" lê o DOM) e recebe a lista de cancelamentos, então a escala anterior a
         // cada cancelamento é simplesmente acBuildSchedule(CANCELLED.slice(0,i)). Comparamos
         // duas reconstruções por índice de reunião — válido porque as atribuições são
         // congeladas (só as datas escorregam), então o índice i é o mesmo conteúdo nos dois
