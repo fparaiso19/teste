@@ -57,9 +57,9 @@ const BASELINE = [
   ["Buraco Macular","Leonardo",3],
   ["Endoftalmites",null,2],
   ["Distrofias maculares","Victoria",3],
-  ["Coroidopatia poliploidal","Felipe",3],
+  ["Coroidopatia poliploidal","Thauanna",3],
   ["DR: Classificação e avaliação","Marina",2],
-  ["DR: tratamento","Thauanna",3],
+  ["DR: tratamento","Felipe",3],
   ["Síndrome de Irvine-Gass",null,2],
   ["Retinose Pigmentar",null,2],
   ["Coriorretinopatia Serosa Central",null,2],
@@ -78,6 +78,11 @@ const EXPECTED_LAST_AULA = '2027-04-20';
 // 10/11 aula=Marina (Trauma II) saiu da lista: o grupo passou o tema para um R1 e a
 // Marina assumiu DR: Classificação (ver NIVEL_EXCECOES).
 const ACCEPTED_VACATION_COLLISIONS = ['2026-08-25 caso=Victoria'];
+
+// Mesma pessoa com dois papéis na mesma reunião, aceito por decisão explícita. Lista exaustiva.
+// 19/01/2027: dez/2026, Felipe e Thauanna trocaram Coroidopatia ↔ DR: tratamento; a Thauanna
+// fica com a aula e com o caso R2 que já era dela nesse dia (pedido do Felipe).
+const ACCEPTED_DOUBLE_ROLES = ['2027-01-19: Thauanna, Thauanna'];
 
 function loadEngine(htmlPath) {
   const lines = fs.readFileSync(htmlPath, 'utf8').split('\n');
@@ -139,9 +144,9 @@ function main() {
   const temas = E.TOP2.map(t => t[0]);
   const orfas = Object.keys(E.NIVEL_EXCECOES).filter(t => temas.indexOf(t) < 0);
   check(orfas.length === 0, 'toda exceção de nível aponta para um tema existente', orfas.join('\n'));
-  const inuteis = aulas.filter(e => E.NIVEL_EXCECOES[e.topic]).map(e => E.nivelAula(e))
+  const inuteis = aulas.filter(e => E.NIVEL_EXCECOES[e.topic] && !E.NIVEL_EXCECOES[e.topic].quem).map(e => E.nivelAula(e))
     .filter(n => n.r === n.regra);
-  check(inuteis.length === 0, 'toda exceção de nível difere da regra (senão é peso morto)');
+  check(inuteis.length === 0, 'toda exceção de nível difere da regra ou troca quem apresenta (senão é peso morto)');
   const incoer = aulas.map(e => ({e, n: E.nivelAula(e)})).filter(({e, n}) => (n.r === 2) !== !!e.aulaR2)
     .map(({e, n}) => `${ds(e.date)} ${e.topic.slice(0, 30)}: nível R${n.r}, R2 escalado=${e.aulaR2 || 'ninguém'}`);
   check(incoer.length === 0, 'aula de nível R2 tem R2 escalado, e só ela', incoer.join('\n'));
@@ -191,7 +196,8 @@ function main() {
     const p = [e.aulaR2, e.caseR2, e.article].filter(Boolean);
     if (new Set(p).size !== p.length) dup.push(`${ds(e.date)}: ${p.join(', ')}`);
   });
-  check(dup.length === 0, 'ninguém com dois papéis na mesma data', dup.join('\n'));
+  check(JSON.stringify(dup) === JSON.stringify(ACCEPTED_DOUBLE_ROLES), `dois papéis na mesma data só nos ${ACCEPTED_DOUBLE_ROLES.length} caso(s) aceito(s)`,
+        `esperado ${JSON.stringify(ACCEPTED_DOUBLE_ROLES)}\nobtido   ${JSON.stringify(dup)}`);
 
   const collisions = [];
   meetings.forEach(e => {   // sobre TODAS as reuniões: o caso existe mesmo sem aula
